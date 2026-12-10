@@ -133,6 +133,7 @@ describe("yft-watch-pr extension", () => {
     } as unknown as ExtensionAPI;
 
     const ctx = {
+      cwd: "/tmp/worktree-repo",
       ui: {
         notify: notifyMock,
         setStatus: setStatusMock,
@@ -146,6 +147,9 @@ describe("yft-watch-pr extension", () => {
     expect(command).toBeDefined();
 
     await command!.handler("", ctx);
+    expect(execMock).toHaveBeenCalledWith("gh", ["pr", "view", "--json", "number,url"], {
+      cwd: "/tmp/worktree-repo",
+    });
     expect(spawnKeepAlive).toHaveBeenCalledTimes(1);
     expect(killMock).not.toHaveBeenCalled();
     expect(sendMessageMock).not.toHaveBeenCalled();

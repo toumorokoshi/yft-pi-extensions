@@ -60,6 +60,7 @@ export function createYftWatchPrExtension(options: WatchPrExtensionOptions = {})
     let intervalSeconds = 60;
     let isPolling = false;
     let activeCtx: ExtensionContext | null = null;
+    let watchCwd: string | undefined;
 
     function stopKeepAlive(): void {
       if (keepAliveChild) {
@@ -87,6 +88,7 @@ export function createYftWatchPrExtension(options: WatchPrExtensionOptions = {})
       coords = null;
       lastSnapshot = null;
       lastPollAt = null;
+      watchCwd = undefined;
       isPolling = false;
 
       const uiCtx = ctx ?? activeCtx;
@@ -96,8 +98,12 @@ export function createYftWatchPrExtension(options: WatchPrExtensionOptions = {})
       }
     }
 
-    async function fetchSnapshot(targetCoords: PrCoordinates): Promise<PrSnapshot> {
-      const result = await pi.exec("gh", buildGraphqlSnapshotArgs(targetCoords));
+    async function fetchSnapshot(targetCoords: PrCoordinates, cwd?: string): Promise<PrSnapshot> {
+      const result = await pi.exec(
+        "gh",
+        buildGraphqlSnapshotArgs(targetCoords),
+        cwd ? { cwd } : undefined,
+      );
       if (result.code !== 0) {
         throw new Error(result.stderr.trim() || `gh api graphql exited with code ${result.code}`);
       }
@@ -112,7 +118,7 @@ export function createYftWatchPrExtension(options: WatchPrExtensionOptions = {})
       const uiCtx = ctx ?? activeCtx;
 
       try {
-        const snapshot = await fetchSnapshot(coords);
+        const snapshot = await fetchSnapshot(coords, watchCwd ?? uiCtx?.cwd);
         lastSnapshot = snapshot;
         lastPollAt = new Date();
 
@@ -222,11 +228,17 @@ export function createYftWatchPrExtension(options: WatchPrExtensionOptions = {})
 
         // Start watching
         stopWatch(ctx);
+        const targetCwd = ctx.cwd;
 
-        const resolveResult = await pi.exec("gh", buildPrResolveArgs(cmd.prRef));
+        const resolveResult = await pi.exec(
+          "gh",
+          buildPrResolveArgs(cmd.prRef),
+          targetCwd ? { cwd: targetCwd } : undefined,
+        );
         if (resolveResult.code !== 0) {
+          const detail = resolveResult.stderr.trim() || "no PR found for current branch";
           ctx.ui.notify(
-            `Failed to resolve PR: ${resolveResult.stderr.trim() || "no PR found for current branch"}`,
+            `Failed to resolve PR (cwd: ${targetCwd || "default"}): ${detail}`,
             "error",
           );
           return;
@@ -236,7 +248,7 @@ export function createYftWatchPrExtension(options: WatchPrExtensionOptions = {})
         let initialSnapshot: PrSnapshot;
         try {
           resolvedCoords = parsePrCoordinates(resolveResult.stdout);
-          initialSnapshot = await fetchSnapshot(resolvedCoords);
+          initialSnapshot = await fetchSnapshot(resolvedCoords, targetCwd);
         } catch (error) {
           const message = error instanceof Error ? error.message : String(error);
           ctx.ui.notify(`Failed to load PR #${cmd.prRef ?? "current"}: ${message}`, "error");
@@ -253,6 +265,7 @@ export function createYftWatchPrExtension(options: WatchPrExtensionOptions = {})
         }
 
         coords = resolvedCoords;
+        watchCwd = targetCwd;
         intervalSeconds = cmd.intervalSeconds;
         watchState = createInitialWatchState(initialSnapshot, {
           includeExisting: cmd.includeExisting,
