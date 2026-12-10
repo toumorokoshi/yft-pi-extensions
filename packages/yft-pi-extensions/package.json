@@ -1,0 +1,21 @@
+{
+  "name": "yft-pi-extensions",
+  "version": "0.1.0",
+  "description": "Combined bundle of all yft-* extensions for the pi (pi.dev) agent harness",
+  "type": "module",
+  "keywords": [
+    "pi-package"
+  ],
+  "pi": {
+    "extensions": [
+      "./src/yft-hello.ts"
+    ]
+  },
+  "dependencies": {
+    "yft-hello": "^0.1.0"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.9.0",
+    "@earendil-works/pi-tui": "^1.9.0"
+  }
+}
