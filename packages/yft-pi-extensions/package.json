@@ -9,12 +9,14 @@
   "pi": {
     "extensions": [
       "./src/yft-hello.ts",
-      "./src/yft-draft-pr.ts"
+      "./src/yft-draft-pr.ts",
+      "./src/yft-watch-pr.ts"
     ]
   },
   "dependencies": {
     "yft-hello": "^0.1.0",
-    "yft-draft-pr": "^0.1.0"
+    "yft-draft-pr": "^0.1.0",
+    "yft-watch-pr": "^0.1.0"
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "^1.9.0",

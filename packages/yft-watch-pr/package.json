@@ -1,0 +1,21 @@
+{
+  "name": "yft-watch-pr",
+  "version": "0.1.0",
+  "description": "Pi extension that polls a GitHub PR every 60 seconds for CI failures, review comments, and merge blockers and sends actionable updates to the agent",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "keywords": [
+    "pi-package"
+  ],
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.9.0",
+    "@earendil-works/pi-tui": "^1.9.0"
+  }
+}

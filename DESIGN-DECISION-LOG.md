@@ -19,3 +19,10 @@
 
 - **Per-package `README.md` across `packages/yft-*`**: Added `README.md` files for `yft-hello`, `yft-draft-pr`, and the `yft-pi-extensions` bundle so each package documents its commands/behavior and installation independently.
 - **Policy & validation enforcement**: Updated `AGENTS.md`, `docs/authoring-extensions.md`, `specs/architecture.md`, and `scripts/validate-packages.mjs` to require and validate a `README.md` in every `packages/yft-*` directory.
+
+## 2026-12-10: Add `yft-watch-pr` Extension
+
+- **Single GraphQL query per 60s poll**: Queries PR metadata, `statusCheckRollup`, `reviewThreads`, `comments`, and `reviews` in one `gh api graphql` call to minimize GitHub API rate-limit usage (60 req/hr).
+- **Pure snapshot diffing (`diffPrSnapshot`)**: Separates state transitions and watermark tracking (`seenCommentIds`, `seenReviewIds`, `reportedFailures` per `headRefOid`) from `ExtensionAPI` and `gh` execution for deterministic unit testing.
+- **Follow-up message delivery (`deliverAs: "followUp"`)**: Batches all new actionable events from a poll into a single `pi.sendMessage(..., { triggerTurn: true, deliverAs: "followUp" })` so mid-turn agent work is not interrupted.
+- **Long-lived `sleep infinity` keep-alive process**: Spawns `sleep infinity` while the watcher is active and kills it (`SIGTERM`) on `/yft-watch-pr stop`, PR merge/close, or `session_shutdown` so Pi recognizes the session as actively watching.
