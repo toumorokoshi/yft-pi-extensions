@@ -14,3 +14,8 @@
 - **Auto-correct PR creation in `tool_call` + post-tool note in `tool_result`**: Instead of blocking `gh pr create` without `--draft` (which wastes an agent turn), `yft-draft-pr` mutates `event.input.command` (or `input.draft = true` for custom PR tools) in place and appends a `tool_result` note so the agent knows `--draft` was enforced.
 - **One-shot `/yft-allow-publish` gate (Option B)**: Publishing actions (`gh pr ready`, GraphQL `markPullRequestReadyForReview`, `PATCH` with `draft: false`, or custom `update_pull_request` with `draft: false` / `ready: true`) are blocked by default. Only the user-invoked `/yft-allow-publish` command arms a one-shot allowance, which is consumed on the next publish call or cleared on `session_start` / `/yft-allow-publish off`.
 - **Proactive `before_agent_start` system prompt rule**: Appends a short policy reminder to the turn's `systemPrompt` so the agent knows up front to submit draft PRs and not attempt publishing without user authorization.
+
+## 2026-12-10: Require Per-Extension `README.md` Files
+
+- **Per-package `README.md` across `packages/yft-*`**: Added `README.md` files for `yft-hello`, `yft-draft-pr`, and the `yft-pi-extensions` bundle so each package documents its commands/behavior and installation independently.
+- **Policy & validation enforcement**: Updated `AGENTS.md`, `docs/authoring-extensions.md`, `specs/architecture.md`, and `scripts/validate-packages.mjs` to require and validate a `README.md` in every `packages/yft-*` directory.

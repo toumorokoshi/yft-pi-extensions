@@ -12,6 +12,7 @@ Create `packages/yft-<name>/` with:
   - `"pi": { "extensions": ["./src/index.ts"] }`
   - `"peerDependencies"` for `@earendil-works/pi-coding-agent` and `@earendil-works/pi-tui`
 - `tsconfig.json` extending `../../tsconfig.base.json`
+- `README.md` documenting the extension's purpose, commands/behavior, and installation/usage
 - `src/index.ts` exporting a default `ExtensionAPI` registration function (keeping pure logic in separate exported functions for unit testing)
 - `test/index.test.ts` with Vitest unit tests
 

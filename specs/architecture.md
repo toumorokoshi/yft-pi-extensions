@@ -11,6 +11,6 @@
 Enforced by `scripts/validate-packages.mjs` (`just validate` / `just lint`):
 
 1. Every directory in `packages/` must be prefixed with `yft-`.
-2. Every package must declare `"pi-package"` in `keywords` and a non-empty `"pi.extensions"` array whose entry points exist on disk.
+2. Every package must include a `README.md`, declare `"pi-package"` in `keywords`, and define a non-empty `"pi.extensions"` array whose entry points exist on disk.
 3. Root `package.json` `"pi.extensions"` must include every individual extension's entry point.
 4. `packages/yft-pi-extensions` must depend on every individual `yft-*` package and expose a `./src/<name>.ts` entry point for each.

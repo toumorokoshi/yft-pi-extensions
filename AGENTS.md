@@ -22,6 +22,7 @@ Always add and update documentation as appropriate. Update at least the followin
 
 - any relevant files in the `docs/` directory.
 - any updated designs and considerations in the `specs/` directory.
+- a `README.md` in each pi extension package under `packages/yft-<name>/` documenting its purpose, commands/behavior, and installation/usage.
 - do not update `human_specs/` unless told to explicitly - those are for humans.
 
 ## Issue Management

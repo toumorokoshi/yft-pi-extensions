@@ -44,6 +44,7 @@ describe("validateRepoPackages", () => {
       keywords: ["pi-package"],
       pi: { extensions: ["./src/index.ts"] },
     });
+    writeText(path.join(root, "packages/yft-demo/README.md"), "# yft-demo\n");
     writeText(path.join(root, "packages/yft-demo/src/index.ts"), "export default () => {};\n");
 
     writeJson(path.join(root, "packages/yft-pi-extensions/package.json"), {
@@ -52,6 +53,7 @@ describe("validateRepoPackages", () => {
       pi: { extensions: ["./src/yft-demo.ts"] },
       dependencies: { "yft-demo": "^0.1.0" },
     });
+    writeText(path.join(root, "packages/yft-pi-extensions/README.md"), "# yft-pi-extensions\n");
     writeText(
       path.join(root, "packages/yft-pi-extensions/src/yft-demo.ts"),
       'export { default } from "yft-demo";\n',
@@ -120,5 +122,36 @@ describe("validateRepoPackages", () => {
     expect(result.errors).toContain(
       'Bundle package "yft-pi-extensions" is missing "./src/yft-demo.ts" in "pi.extensions".',
     );
+  });
+
+  it("fails when a package is missing a README.md", () => {
+    const root = createTempRepo();
+    writeJson(path.join(root, "package.json"), {
+      name: "yft-pi-extensions-monorepo",
+      pi: { extensions: ["./packages/yft-demo/src/index.ts"] },
+    });
+
+    writeJson(path.join(root, "packages/yft-demo/package.json"), {
+      name: "yft-demo",
+      keywords: ["pi-package"],
+      pi: { extensions: ["./src/index.ts"] },
+    });
+    writeText(path.join(root, "packages/yft-demo/src/index.ts"), "export default () => {};\n");
+
+    writeJson(path.join(root, "packages/yft-pi-extensions/package.json"), {
+      name: "yft-pi-extensions",
+      keywords: ["pi-package"],
+      pi: { extensions: ["./src/yft-demo.ts"] },
+      dependencies: { "yft-demo": "^0.1.0" },
+    });
+    writeText(path.join(root, "packages/yft-pi-extensions/README.md"), "# yft-pi-extensions\n");
+    writeText(
+      path.join(root, "packages/yft-pi-extensions/src/yft-demo.ts"),
+      'export { default } from "yft-demo";\n',
+    );
+
+    const result = validateRepoPackages(root);
+    expect(result.ok).toBe(false);
+    expect(result.errors).toContain("packages/yft-demo is missing a README.md.");
   });
 });

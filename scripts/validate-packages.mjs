@@ -72,6 +72,10 @@ export function validateRepoPackages(repoRoot) {
       );
     }
 
+    if (!fs.existsSync(path.join(pkgDir, "README.md"))) {
+      errors.push(`packages/${dirName} is missing a README.md.`);
+    }
+
     const keywords = Array.isArray(pkg.keywords) ? pkg.keywords : [];
     if (!keywords.includes("pi-package")) {
       errors.push(`packages/${dirName}/package.json must include "pi-package" in "keywords".`);
