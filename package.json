@@ -12,7 +12,8 @@
   ],
   "pi": {
     "extensions": [
-      "./packages/yft-hello/src/index.ts"
+      "./packages/yft-hello/src/index.ts",
+      "./packages/yft-draft-pr/src/index.ts"
     ]
   },
   "scripts": {
