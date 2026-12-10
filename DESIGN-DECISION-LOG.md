@@ -26,3 +26,7 @@
 - **Pure snapshot diffing (`diffPrSnapshot`)**: Separates state transitions and watermark tracking (`seenCommentIds`, `seenReviewIds`, `reportedFailures` per `headRefOid`) from `ExtensionAPI` and `gh` execution for deterministic unit testing.
 - **Follow-up message delivery (`deliverAs: "followUp"`)**: Batches all new actionable events from a poll into a single `pi.sendMessage(..., { triggerTurn: true, deliverAs: "followUp" })` so mid-turn agent work is not interrupted.
 - **Long-lived `sleep infinity` keep-alive process**: Spawns `sleep infinity` while the watcher is active and kills it (`SIGTERM`) on `/yft-watch-pr stop`, PR merge/close, or `session_shutdown` so Pi recognizes the session as actively watching.
+
+## 2026-12-10: Fix CI Checkout for SHA-256 Git Repository
+
+- **Set `GIT_DEFAULT_HASH: sha256` in `.github/workflows/ci.yml`**: This repository uses Git's `sha256` object format, causing `actions/checkout@v4` (which runs `git init` with the default `sha1` format) to fail with `fatal: couldn't find remote ref ...`. Setting `GIT_DEFAULT_HASH: sha256` on the `check` job ensures `git init` uses `sha256` to match the remote.
