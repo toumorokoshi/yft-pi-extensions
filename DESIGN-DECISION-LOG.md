@@ -30,3 +30,8 @@
 ## 2026-12-10: Fix CI Checkout for SHA-256 Git Repository
 
 - **Set `GIT_DEFAULT_HASH: sha256` in `.github/workflows/ci.yml`**: This repository uses Git's `sha256` object format, causing `actions/checkout@v4` (which runs `git init` with the default `sha1` format) to fail with `fatal: couldn't find remote ref ...`. Setting `GIT_DEFAULT_HASH: sha256` on the `check` job ensures `git init` uses `sha256` to match the remote.
+
+## 2026-12-11: Add `yft-update-pr-description` Extension
+
+- **Post-tool `tool_result` note instead of `sendUserMessage`**: Appends a text note to `tool_result.content` after successful `bash` calls matching `gh pr create` or `git push`, instructing the agent to run `/skill:yft-pr-commit-description`. This avoids spawning an extra user-message turn while keeping the reminder inline with the command result.
+- **Per-turn loop prevention**: Ignores `gh pr edit` and failed tool calls, and tracks `notifiedInTurn` (reset on `session_start` and `agent_end`) so at most one reminder is emitted per agent turn even if multiple pushes/creates occur.

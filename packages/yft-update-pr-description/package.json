@@ -1,0 +1,21 @@
+{
+  "name": "yft-update-pr-description",
+  "version": "0.1.0",
+  "description": "Pi extension that appends a post-tool reminder to run /skill:yft-pr-commit-description after gh pr create or git push",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "keywords": [
+    "pi-package"
+  ],
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.9.0",
+    "@earendil-works/pi-tui": "^1.9.0"
+  }
+}

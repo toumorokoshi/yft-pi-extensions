@@ -35,12 +35,13 @@ To install only specific extensions from this repository, configure package filt
 
 ## Available Extensions
 
-| Package             | Description                                         | Entry Point                               |
-| ------------------- | --------------------------------------------------- | ----------------------------------------- |
-| `yft-hello`         | Starter extension registering `/yft-hello`          | `packages/yft-hello/src/index.ts`         |
-| `yft-draft-pr`      | Enforces draft PRs and gates publishing             | `packages/yft-draft-pr/src/index.ts`      |
-| `yft-watch-pr`      | Polls PRs every 60s for CI, comments, and conflicts | `packages/yft-watch-pr/src/index.ts`      |
-| `yft-pi-extensions` | Combined bundle of all `yft-*` extensions           | `packages/yft-pi-extensions/package.json` |
+| Package                     | Description                                                             | Entry Point                                       |
+| --------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------- |
+| `yft-hello`                 | Starter extension registering `/yft-hello`                              | `packages/yft-hello/src/index.ts`                 |
+| `yft-draft-pr`              | Enforces draft PRs and gates publishing                                 | `packages/yft-draft-pr/src/index.ts`              |
+| `yft-watch-pr`              | Polls PRs every 60s for CI, comments, and conflicts                     | `packages/yft-watch-pr/src/index.ts`              |
+| `yft-update-pr-description` | Reminds the agent to update PR descriptions after PR create or git push | `packages/yft-update-pr-description/src/index.ts` |
+| `yft-pi-extensions`         | Combined bundle of all `yft-*` extensions                               | `packages/yft-pi-extensions/package.json`         |
 
 ## Development
 
